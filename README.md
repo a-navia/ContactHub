@@ -20,7 +20,7 @@ APK: [ContactHub v1.0](https://github.com/a-navia/ContactHub/releases/tag/v1.0)
 3. **Editar:** en el detalle, pulsa "Editar" (botón o menú).
 4. **Borrar:** mantén pulsado un contacto en la lista, o usa "Borrar" en el detalle. Confirma en el diálogo.
 5. **Buscar:** pulsa la lupa de la barra superior y escribe.
-6. **Acerca de:** menú de tres puntos → "Acerca de".
+6. **Acerca de:** menú de tres puntos "Acerca de".
 
 ## Requisitos técnicos
 - Lenguaje: Java
