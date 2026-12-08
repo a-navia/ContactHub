@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">ContactHub</string>
+    <string name="tituloMain">ContactHub</string>
+    <string name="btAnhadir">Añadir contacto</string>
+    <string name="sinContactos">No hay contactos todavía</string>
+    <string name="borrarTitulo">Borrar contacto</string>
+    <string name="borrarMensaje">¿Seguro que quieres borrar a %1$s?</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
 </resources>
