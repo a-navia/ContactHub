@@ -11,6 +11,7 @@ import android.widget.TextView;
 
 import com.example.contacthub.R;
 import com.example.contacthub.modelo.Contacto;
+import com.example.contacthub.utils.ImageUtils;
 
 import java.util.List;
 
@@ -37,11 +38,7 @@ public class ContactoAdapter extends ArrayAdapter<Contacto> {
         tvTelefono.setText(contacto.getTelefono());
         tvFavorito.setVisibility(contacto.esFavorito() ? View.VISIBLE : View.GONE);
 
-        if (contacto.getFotoUri() != null && !contacto.getFotoUri().isEmpty()) {
-            ivFoto.setImageURI(Uri.parse(contacto.getFotoUri()));
-        } else {
-            ivFoto.setImageResource(R.drawable.ic_avatar);
-        }
+        ImageUtils.ponerFoto(ivFoto, contacto.getFotoUri());
 
         return vista;
     }

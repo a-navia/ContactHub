@@ -1,30 +1,32 @@
 package com.example.contacthub.actividades;
-import java.util.List;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import android.app.AlertDialog;
-import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 
 import com.example.contacthub.R;
+import com.example.contacthub.adapters.ContactoAdapter;
 import com.example.contacthub.db.ContactosSqliteManager;
 import com.example.contacthub.modelo.Contacto;
-import com.example.contacthub.adapters.ContactoAdapter;
+import com.example.contacthub.utils.DialogosUtils;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
     private ListView lvContactos;
     private TextView tvVacio;
     private ContactosSqliteManager bd;
+
+    private String textoBusqueda = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,10 +38,12 @@ public class MainActivity extends AppCompatActivity {
         tvVacio = findViewById(R.id.tvVacio);
         lvContactos.setEmptyView(tvVacio);
 
-        // click normal: aqui ira el detalle (lo hacemos luego)
+        // click normal: abre el detalle
         lvContactos.setOnItemClickListener((padre, vista, posicion, id) -> {
             Contacto contacto = (Contacto) padre.getItemAtPosition(posicion);
-            Toast.makeText(this, contacto.getNombre(), Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, DetalleContactoActivity.class);
+            intent.putExtra("id", contacto.getId());
+            startActivity(intent);
         });
 
         // click largo: borrar
@@ -57,7 +61,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cargarLista() {
-        List<Contacto> contactos = bd.todosLosContactos();
+        List<Contacto> contactos;
+        if (textoBusqueda.isEmpty()) {
+            contactos = bd.todosLosContactos();
+        } else {
+            contactos = bd.buscarContactos(textoBusqueda);
+        }
         lvContactos.setAdapter(new ContactoAdapter(this, contactos));
     }
 
@@ -73,10 +82,47 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    private void abrirEditar() {
+        startActivity(new Intent(this, EditarContactoActivity.class));
+    }
+
     // El onClick del boton (esta en el XML)
     public void onBtAnhadir(View vista) {
-        // temporal: mete un contacto de prueba hasta que hagamos la pantalla de anhadir
-        bd.anhadirContacto(new Contacto(0, "Ana Prueba", "600111222", "ana@mail.com", null, true));
-        cargarLista();
+        abrirEditar();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+
+        SearchView buscador = (SearchView) menu.findItem(R.id.menuBuscar).getActionView();
+        buscador.setQueryHint(getString(R.string.buscarHint));
+        buscador.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String texto) {
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String texto) {
+                textoBusqueda = texto.trim();
+                cargarLista();
+                return true;
+            }
+        });
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.menuAnhadir) {
+            abrirEditar();
+            return true;
+        } else if (id == R.id.menuAcercaDe) {
+            DialogosUtils.mostrarAcercaDe(this);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
