@@ -1,10 +1,8 @@
 # ContactHub
-
-# ContactHub
-Directorio de contactos para Android, hecho para la práctica de Programación Dirigida por Eventos.
+Directorio de contactos para Android :)
 
 ## Descarga
-APK instalable: 
+APK: [ContactHub v1.0](ENLACE_A_LA_RELEASE)
 
 ## Funcionalidades
 - Lista de contactos con foto, nombre y teléfono, ordenada alfabéticamente.
