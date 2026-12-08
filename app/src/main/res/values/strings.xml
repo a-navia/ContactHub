@@ -6,4 +6,40 @@
     <string name="borrarMensaje">¿quieres borrar a %1$s?</string>
     <string name="si">sí</string>
     <string name="no">no</string>
+
+    <string name="tituloAnhadir">nuevo contacto</string>
+    <string name="tituloEditar">editar contacto</string>
+    <string name="tituloDetalle">detalle</string>
+    <string name="menuAnhadir">añadir</string>
+    <string name="menuBuscar">buscar</string>
+    <string name="menuEditar">editar</string>
+    <string name="menuBorrar">borrar</string>
+    <string name="menuGuardar">guardar</string>
+    <string name="menuAcercaDe">acerca de</string>
+    <string name="buscarHint">nombre, teléfono o email</string>
+
+    <string name="hintNombre">nombre</string>
+    <string name="hintTelefono">teléfono</string>
+    <string name="hintEmail">email</string>
+    <string name="cbFavorito">favorito</string>
+    <string name="btFoto">elegir foto</string>
+    <string name="btGuardar">guardar</string>
+    <string name="btEditar">editar</string>
+    <string name="btBorrar">borrar</string>
+
+    <string name="errorNombre">el nombre es obligatorio</string>
+    <string name="errorFoto">no se pudo cargar la foto</string>
+    <string name="guardado">contacto guardado</string>
+    <string name="borrado">contacto borrado</string>
+
+    <string name="campoTelefono">teléfono</string>
+    <string name="campoEmail">e-mail</string>
+    <string name="campoFavorito">favorito</string>
+    <string name="sinDato">—</string>
+
+    <string name="acercaTitulo">ContactHub</string>
+    <string name="acercaVersion">versión 1.0</string>
+    <string name="acercaDescripcion">directorio de contactos para la práctica de PDE </string>
+    <string name="acercaAutor">autor: Anamaria Navia</string>
+    <string name="cerrar">cerrar</string>
 </resources>

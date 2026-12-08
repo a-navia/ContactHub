@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <item
+        android:id="@+id/menuBuscar"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/menuBuscar"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+
+    <item
+        android:id="@+id/menuAnhadir"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="@string/menuAnhadir"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menuAcercaDe"
+        android:title="@string/menuAcercaDe"
+        app:showAsAction="never" />
 </menu>
