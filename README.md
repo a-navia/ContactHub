@@ -29,7 +29,7 @@ APK instalable:
 - Compilación: Gradle
 - SDK mínimo: API 24 (Android 7.0)
 - Base de datos: SQLite (`SQLiteOpenHelper`)
-- Fotos: copiadas al almacenamiento interno de la app
+- Fotos: copiadas al almacenamiento interno de la app.
 
 ## Estructura del proyecto
 ```
