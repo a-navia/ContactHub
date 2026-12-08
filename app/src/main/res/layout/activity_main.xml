@@ -8,6 +8,8 @@
     tools:context=".actividades.MainActivity">
 
     <ListView
+        android:divider="@color/azulClaro"
+        android:dividerHeight="1dp"
         android:id="@+id/lvContactos"
         android:layout_width="0dp"
         android:layout_height="0dp"
