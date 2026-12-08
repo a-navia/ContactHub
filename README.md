@@ -2,7 +2,7 @@
 Directorio de contactos para Android :)
 
 ## Descarga
-APK: [ContactHub v1.0](ENLACE_A_LA_RELEASE)
+APK: [ContactHub v1.0](https://github.com/a-navia/ContactHub/releases/tag/v1.0)
 
 ## Funcionalidades
 - Lista de contactos con foto, nombre y teléfono, ordenada alfabéticamente.
